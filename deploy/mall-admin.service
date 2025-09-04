@@ -1,0 +1,14 @@
+[Unit]
+Description=Mall Admin App
+After=syslog.target
+
+[Service]
+WorkingDirectory=/home/king/app/admin
+User=popsmart
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -jar /home/king/app/admin/app.jar --spring.profiles.active=dev
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
